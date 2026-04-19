@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Digital Newsies — 48th Ward Volunteer Hub</title>
+  <meta name="description" content="Digital Newsies volunteer coordination dashboard for Chicago's 48th Ward. Track outreach, grab content, and amplify ward communications." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Mobile Header -->
+  <header class="mobile-header" id="mobileHeader">
+    <button class="mobile-menu-btn" onclick="toggleMobileMenu()">☰</button>
+    <div class="mobile-brand">
+      <span class="brand-icon-sm">📰</span>
+      <span>Digital Newsies</span>
+    </div>
+  </header>
+
+  <div class="app-layout">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-brand">
+          <div class="brand-icon">📰</div>
+          <div class="brand-text">
+            <span class="brand-name">Digital Newsies</span>
+            <span class="brand-sub">48th Ward • Chicago</span>
+          </div>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="sidebar-section-label">HUB</div>
+        <button class="sidebar-item active" onclick="navigate('home')" data-view="home">
+          <span class="sidebar-icon">🏠</span>
+          <span class="sidebar-label">Home</span>
+        </button>
+        <button class="sidebar-item" onclick="navigate('materials')" data-view="materials">
+          <span class="sidebar-icon">📄</span>
+          <span class="sidebar-label">Materials</span>
+        </button>
+        <button class="sidebar-item" onclick="navigate('social')" data-view="social">
+          <span class="sidebar-icon">📱</span>
+          <span class="sidebar-label">Social Kit</span>
+        </button>
+
+        <div class="sidebar-divider"></div>
+        <div class="sidebar-section-label">VOLUNTEER</div>
+        <button class="sidebar-item" onclick="navigate('tracker')" data-view="tracker">
+          <span class="sidebar-icon">📊</span>
+          <span class="sidebar-label">My Activity</span>
+        </button>
+        <button class="sidebar-item" onclick="navigate('leaderboard')" data-view="leaderboard">
+          <span class="sidebar-icon">🏆</span>
+          <span class="sidebar-label">Leaderboard</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-badge">
+          <span class="badge-dot"></span>
+          <span class="badge-text">Volunteer Network</span>
+        </div>
+        <div class="sidebar-credit">48th Ward Office</div>
+      </div>
+    </aside>
+
+    <!-- Mobile Overlay -->
+    <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleMobileMenu()"></div>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <div class="content-wrapper">
+
+        <!-- ========== HOME VIEW ========== -->
+        <div id="view-home" class="view active">
+          <div class="dashboard-hero">
+            <div class="hero-content">
+              <div class="hero-badge">48TH WARD • DIGITAL NEWSIES</div>
+              <h1>Welcome Back, Newsie! 📰</h1>
+              <p class="hero-subtitle">Grab the latest flyers, social posts, and talking points. Track your outreach and help keep the 48th Ward informed.</p>
+            </div>
+            <div class="hero-glow"></div>
+          </div>
+
+          <!-- Active Campaign Banner -->
+          <div class="campaign-banner">
+            <div class="campaign-pulse"></div>
+            <div class="campaign-info">
+              <span class="campaign-label">ACTIVE CAMPAIGN</span>
+              <strong>Participatory Budgeting 2026 — Voting Now Open!</strong>
+            </div>
+            <a href="#" class="btn btn-sm btn-teal" onclick="navigate('materials'); return false;">Get Materials →</a>
+          </div>
+
+          <!-- Quick Stats -->
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-value">247</div>
+              <div class="stat-label">Flyers Distributed</div>
+              <div class="stat-detail">This month</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-value">38</div>
+              <div class="stat-label">Social Shares</div>
+              <div class="stat-detail">Across all platforms</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-value">12</div>
+              <div class="stat-label">Active Newsies</div>
+              <div class="stat-detail">In the network</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-value">3</div>
+              <div class="stat-label">Active Campaigns</div>
+              <div class="stat-detail">Needing distribution</div>
+            </div>
+          </div>
+
+          <!-- Priority Items -->
+          <h2 class="section-title">🔥 Priority Distribution</h2>
+          <div class="priority-grid">
+            <div class="priority-card urgent">
+              <div class="priority-header">
+                <span class="priority-badge urgent">URGENT</span>
+                <span class="priority-date">Due: Apr 23</span>
+              </div>
+              <h3>PB Voting Flyer</h3>
+              <p>Participatory Budgeting voting closes Sunday. Distribute flyers to all assigned locations.</p>
+              <div class="priority-footer">
+                <span class="priority-locations">📍 6 locations</span>
+                <button class="btn btn-sm btn-primary" onclick="navigate('materials')">Get Flyer</button>
+              </div>
+            </div>
+            <div class="priority-card">
+              <div class="priority-header">
+                <span class="priority-badge normal">THIS WEEK</span>
+                <span class="priority-date">Due: Apr 26</span>
+              </div>
+              <h3>Shred Event Promotion</h3>
+              <p>Share info about the Shred & Electronics Recycling Event happening Saturday March 21st.</p>
+              <div class="priority-footer">
+                <span class="priority-locations">📍 Coffee shops, libraries</span>
+                <button class="btn btn-sm btn-secondary" onclick="navigate('materials')">View</button>
+              </div>
+            </div>
+            <div class="priority-card">
+              <div class="priority-header">
+                <span class="priority-badge normal">THIS WEEK</span>
+                <span class="priority-date">Ongoing</span>
+              </div>
+              <h3>Ward Night Reminder</h3>
+              <p>Monthly Ward Night — first Monday of every month. Spread the word on social media.</p>
+              <div class="priority-footer">
+                <span class="priority-locations">📱 Social media</span>
+                <button class="btn btn-sm btn-secondary" onclick="navigate('social')">Social Kit</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Recent Updates -->
+          <h2 class="section-title" style="margin-top: 2rem;">📢 Recent Updates from the Office</h2>
+          <div class="updates-list">
+            <div class="update-item">
+              <div class="update-dot new"></div>
+              <div class="update-content">
+                <strong>New materials uploaded</strong> — PB Flyer v2 with updated project descriptions
+                <span class="update-time">2 hours ago</span>
+              </div>
+            </div>
+            <div class="update-item">
+              <div class="update-dot"></div>
+              <div class="update-content">
+                <strong>Street Sweeping</strong> — Reminder: sweeping begins April 1st. Share with neighbors.
+                <span class="update-time">1 day ago</span>
+              </div>
+            </div>
+            <div class="update-item">
+              <div class="update-dot"></div>
+              <div class="update-content">
+                <strong>Emanuel Congregation</strong> — Community feedback period extended. New info meeting scheduled.
+                <span class="update-time">3 days ago</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ========== MATERIALS VIEW ========== -->
+        <div id="view-materials" class="view">
+          <div class="page-header">
+            <div>
+              <h1>📄 Distribution Materials</h1>
+              <p>Download, print, and distribute. All materials are approved by the ward office.</p>
+            </div>
+          </div>
+
+          <div class="materials-filter">
+            <button class="filter-btn active" onclick="filterMaterials('all', this)">All</button>
+            <button class="filter-btn" onclick="filterMaterials('flyer', this)">Flyers</button>
+            <button class="filter-btn" onclick="filterMaterials('fact', this)">Fact Sheets</button>
+            <button class="filter-btn" onclick="filterMaterials('poster', this)">Posters</button>
+          </div>
+
+          <div class="materials-grid">
+            <div class="material-card" data-type="flyer">
+              <div class="material-preview">
+                <div class="material-placeholder">📋</div>
+                <span class="material-type-badge">FLYER</span>
+              </div>
+              <div class="material-info">
+                <h3>PB 2026 Voting Flyer</h3>
+                <p>Vote for infrastructure projects. Bilingual English/Spanish.</p>
+                <div class="material-meta">
+                  <span>Updated Apr 17</span>
+                  <span>•</span>
+                  <span>v2.0</span>
+                </div>
+                <div class="material-actions">
+                  <button class="btn btn-sm btn-primary">📥 Download PDF</button>
+                  <button class="btn btn-sm btn-secondary">📋 Copy Text</button>
+                </div>
+              </div>
+            </div>
+            <div class="material-card" data-type="flyer">
+              <div class="material-preview">
+                <div class="material-placeholder">♻️</div>
+                <span class="material-type-badge">FLYER</span>
+              </div>
+              <div class="material-info">
+                <h3>Shred & Recycling Event</h3>
+                <p>Free document shredding and electronics recycling at 5853 N Broadway.</p>
+                <div class="material-meta">
+                  <span>Updated Apr 10</span>
+                  <span>•</span>
+                  <span>v1.0</span>
+                </div>
+                <div class="material-actions">
+                  <button class="btn btn-sm btn-primary">📥 Download PDF</button>
+                  <button class="btn btn-sm btn-secondary">📋 Copy Text</button>
+                </div>
+              </div>
+            </div>
+            <div class="material-card" data-type="fact">
+              <div class="material-preview">
+                <div class="material-placeholder">🏗️</div>
+                <span class="material-type-badge fact">FACT SHEET</span>
+              </div>
+              <div class="material-info">
+                <h3>Emanuel Congregation FAQ</h3>
+                <p>Key facts about the 5959 N Sheridan development proposal.</p>
+                <div class="material-meta">
+                  <span>Updated Apr 14</span>
+                  <span>•</span>
+                  <span>v1.2</span>
+                </div>
+                <div class="material-actions">
+                  <button class="btn btn-sm btn-primary">📥 Download PDF</button>
+                  <button class="btn btn-sm btn-secondary">📋 Copy Text</button>
+                </div>
+              </div>
+            </div>
+            <div class="material-card" data-type="poster">
+              <div class="material-preview">
+                <div class="material-placeholder">🗓️</div>
+                <span class="material-type-badge poster">POSTER</span>
+              </div>
+              <div class="material-info">
+                <h3>Ward Night Poster</h3>
+                <p>Monthly Ward Night — First Monday, 6 PM at the Ward Office.</p>
+                <div class="material-meta">
+                  <span>Updated Mar 28</span>
+                  <span>•</span>
+                  <span>v3.0</span>
+                </div>
+                <div class="material-actions">
+                  <button class="btn btn-sm btn-primary">📥 Download PDF</button>
+                  <button class="btn btn-sm btn-secondary">📋 Copy Text</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ========== SOCIAL KIT VIEW ========== -->
+        <div id="view-social" class="view">
+          <div class="page-header">
+            <div>
+              <h1>📱 Social Media Kit</h1>
+              <p>Pre-written posts ready to copy and share. Click to copy — paste on your platform of choice.</p>
+            </div>
+          </div>
+
+          <div class="social-cards">
+            <div class="social-card">
+              <div class="social-header">
+                <span class="social-platform">📸 Instagram / Facebook</span>
+                <button class="btn btn-sm btn-teal copy-btn" onclick="copySocial(this)">📋 Copy</button>
+              </div>
+              <div class="social-content" data-copy="true">🗳️ YOUR VOTE MATTERS, 48th Ward!
+
+Participatory Budgeting voting is NOW OPEN! Choose the infrastructure projects YOU want in our community.
+
+🏫 School Pedestrian Safety
+🛤️ Project Sidewalk
+🌳 Swift Nature Play Area
+
+Vote online or at the ward office at 1129 W Bryn Mawr.
+Every resident aged 14+ can vote!
+
+Deadline: Sunday at midnight ⏰
+
+#48thWard #ChicagoPB #YourVoiceMatters #Edgewater #Andersonville</div>
+            </div>
+
+            <div class="social-card">
+              <div class="social-header">
+                <span class="social-platform">🐦 Twitter / X</span>
+                <button class="btn btn-sm btn-teal copy-btn" onclick="copySocial(this)">📋 Copy</button>
+              </div>
+              <div class="social-content" data-copy="true">🗳️ 48th Ward PB voting is OPEN! Vote for sidewalk repairs, school safety & park improvements. Every resident 14+ can vote at the48thward.org. Deadline: Sunday midnight! #48thWard #ChicagoPB</div>
+            </div>
+
+            <div class="social-card">
+              <div class="social-header">
+                <span class="social-platform">💬 Nextdoor / Text</span>
+                <button class="btn btn-sm btn-teal copy-btn" onclick="copySocial(this)">📋 Copy</button>
+              </div>
+              <div class="social-content" data-copy="true">Hi neighbors! Quick reminder — Participatory Budgeting voting is open until Sunday. You can vote for projects like new sidewalks and school safety improvements. Vote online at the48thward.org or stop by the ward office at 1129 W Bryn Mawr. Everyone 14+ can participate!</div>
+            </div>
+
+            <div class="social-card">
+              <div class="social-header">
+                <span class="social-platform">♻️ Shred Event — All Platforms</span>
+                <button class="btn btn-sm btn-teal copy-btn" onclick="copySocial(this)">📋 Copy</button>
+              </div>
+              <div class="social-content" data-copy="true">♻️ FREE Shred & Electronics Recycling!
+
+📅 Saturday, March 21st
+🕚 11 AM — 2 PM
+📍 5853 N. Broadway
+
+Bring old documents & small electronics. No appointment needed!
+
+Hosted by the Office of Alderwoman Leni Manaa-Hoppenworth.
+
+#48thWard #Recycle #Edgewater</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ========== TRACKER VIEW ========== -->
+        <div id="view-tracker" class="view">
+          <div class="page-header">
+            <div>
+              <h1>📊 My Activity Tracker</h1>
+              <p>Log your outreach activities. Every flyer, every share, every conversation counts.</p>
+            </div>
+          </div>
+
+          <div class="tracker-form card">
+            <h3>Log New Activity</h3>
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="label">Activity Type</label>
+                <select class="select" id="activityType">
+                  <option value="flyer">🗞️ Flyer Distribution</option>
+                  <option value="social">📱 Social Media Share</option>
+                  <option value="conversation">💬 Conversation</option>
+                  <option value="event">📍 Event Attendance</option>
+                  <option value="door">🚪 Door Knock</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="label">Quantity</label>
+                <input type="number" class="input" id="activityQty" value="1" min="1" />
+              </div>
+              <div class="form-group">
+                <label class="label">Location / Notes</label>
+                <input type="text" class="input" id="activityNotes" placeholder="e.g., Metropolis Coffee, Foster Beach..." />
+              </div>
+              <div class="form-group">
+                <label class="label">Campaign</label>
+                <select class="select" id="activityCampaign">
+                  <option value="pb2026">PB 2026 Voting</option>
+                  <option value="shred">Shred & Recycling Event</option>
+                  <option value="wardnight">Ward Night</option>
+                  <option value="general">General Outreach</option>
+                </select>
+              </div>
+            </div>
+            <button class="btn btn-primary" onclick="logActivity()" style="margin-top: 1rem; width: 100%;">✅ Log Activity</button>
+          </div>
+
+          <!-- Activity History -->
+          <h2 class="section-title" style="margin-top: 2rem;">Recent Activity</h2>
+          <div id="activityLog" class="activity-log">
+            <div class="activity-item">
+              <div class="activity-icon">🗞️</div>
+              <div class="activity-detail">
+                <strong>Distributed 15 PB flyers</strong>
+                <span>Metropolis Coffee & Edgewater Lounge</span>
+              </div>
+              <div class="activity-time">Today</div>
+            </div>
+            <div class="activity-item">
+              <div class="activity-icon">📱</div>
+              <div class="activity-detail">
+                <strong>Shared PB post on Instagram</strong>
+                <span>Personal account — 142 followers reached</span>
+              </div>
+              <div class="activity-time">Yesterday</div>
+            </div>
+            <div class="activity-item">
+              <div class="activity-icon">💬</div>
+              <div class="activity-detail">
+                <strong>3 conversations about PB</strong>
+                <span>At the dog beach near Foster Ave</span>
+              </div>
+              <div class="activity-time">Apr 16</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ========== LEADERBOARD VIEW ========== -->
+        <div id="view-leaderboard" class="view">
+          <div class="page-header">
+            <div>
+              <h1>🏆 Newsie Leaderboard</h1>
+              <p>Top volunteers this month. Every action helps our ward stay informed!</p>
+            </div>
+          </div>
+
+          <div class="leaderboard">
+            <div class="leader-row gold">
+              <div class="leader-rank">🥇</div>
+              <div class="leader-info">
+                <strong>Patrick D.</strong>
+                <span>Precinct 14</span>
+              </div>
+              <div class="leader-stats">
+                <div class="leader-stat"><strong>89</strong><span>flyers</span></div>
+                <div class="leader-stat"><strong>24</strong><span>shares</span></div>
+                <div class="leader-stat"><strong>12</strong><span>convos</span></div>
+              </div>
+              <div class="leader-score">125 pts</div>
+            </div>
+            <div class="leader-row silver">
+              <div class="leader-rank">🥈</div>
+              <div class="leader-info">
+                <strong>Audrey M.</strong>
+                <span>Precinct 7</span>
+              </div>
+              <div class="leader-stats">
+                <div class="leader-stat"><strong>67</strong><span>flyers</span></div>
+                <div class="leader-stat"><strong>31</strong><span>shares</span></div>
+                <div class="leader-stat"><strong>8</strong><span>convos</span></div>
+              </div>
+              <div class="leader-score">106 pts</div>
+            </div>
+            <div class="leader-row bronze">
+              <div class="leader-rank">🥉</div>
+              <div class="leader-info">
+                <strong>Nicole K.</strong>
+                <span>Precinct 22</span>
+              </div>
+              <div class="leader-stats">
+                <div class="leader-stat"><strong>52</strong><span>flyers</span></div>
+                <div class="leader-stat"><strong>18</strong><span>shares</span></div>
+                <div class="leader-stat"><strong>15</strong><span>convos</span></div>
+              </div>
+              <div class="leader-score">85 pts</div>
+            </div>
+            <div class="leader-row">
+              <div class="leader-rank">4</div>
+              <div class="leader-info">
+                <strong>Jordan T.</strong>
+                <span>Precinct 3</span>
+              </div>
+              <div class="leader-stats">
+                <div class="leader-stat"><strong>40</strong><span>flyers</span></div>
+                <div class="leader-stat"><strong>12</strong><span>shares</span></div>
+                <div class="leader-stat"><strong>6</strong><span>convos</span></div>
+              </div>
+              <div class="leader-score">58 pts</div>
+            </div>
+            <div class="leader-row">
+              <div class="leader-rank">5</div>
+              <div class="leader-info">
+                <strong>Maria S.</strong>
+                <span>Precinct 18</span>
+              </div>
+              <div class="leader-stats">
+                <div class="leader-stat"><strong>35</strong><span>flyers</span></div>
+                <div class="leader-stat"><strong>9</strong><span>shares</span></div>
+                <div class="leader-stat"><strong>4</strong><span>convos</span></div>
+              </div>
+              <div class="leader-score">48 pts</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </main>
+
+    <!-- Demo Banner -->
+    <div class="demo-banner">
+      <span class="demo-pulse"></span>
+      <span>DEMO</span> — Built by Patrick Diamitani for the 48th Ward
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
